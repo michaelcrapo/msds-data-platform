@@ -37,4 +37,8 @@ models:
       +materialized: view 
     intermediate:
       +materialized: view
+    marts:
+      +materialized: table
 
+vars:
+  reference_date: '2018-09-01'

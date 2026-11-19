@@ -1,0 +1,76 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: >
+      One row per delivered order. Built from int_orders filtered to is_delivered,
+      with the order's top product category and the customer's state added.
+      Partitioned by purchase_date and clustered by customer_unique_id. Source for
+      customer_features, cohort analysis and the dashboard.
+    columns:
+      - name: order_id
+        description: Primary key. One row per delivered order.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        description: Order-level customer ID. A new one is created for every order.
+        data_tests:
+          - not_null
+
+      - name: customer_unique_id
+        description: Identifies the person. Use this for customer-level analysis.
+        data_tests:
+          - not_null
+
+      - name: purchased_at
+        description: When the customer placed the order (Brazilian local time, DATETIME).
+        data_tests:
+          - not_null
+
+      - name: purchase_date
+        description: Date part of purchased_at. The table's partition column.
+        data_tests:
+          - not_null
+
+      - name: order_total
+        description: Sum of item prices plus freight, in BRL.
+        data_tests:
+          - not_null
+
+      - name: total_paid
+        description: Sum of all payments for the order, in BRL.
+
+      - name: delivery_delay_days
+        description: >
+          Days between actual and estimated delivery. Positive means late, negative
+          means early. Null if the delivery date is missing.
+
+      - name: is_late
+        description: True if the order arrived after the estimated delivery date.
+
+      - name: review_score
+        description: Score from the order's latest review, 1 to 5. Null if the order has no review.
+
+      - name: has_review_comment
+        description: True if the latest review includes a written comment.
+
+      - name: item_count
+        description: Number of item rows in the order.
+
+      - name: main_payment_type
+        description: Payment type that paid the most money for the order.
+
+      - name: top_category
+        description: >
+          English category of the order's most expensive item. Falls back to the
+          Portuguese name when no translation exists, and to 'unknown' when the
+          product has no category.
+        data_tests:
+          - not_null
+
+      - name: customer_state
+        description: Two-letter Brazilian state code of the customer.
+        data_tests:
+          - not_null

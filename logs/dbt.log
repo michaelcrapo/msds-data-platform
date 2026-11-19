@@ -1,0 +1,17 @@
+[0m03:18:59.879733 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10b5edbe0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10d03a850>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10d03aad0>]}
+
+
+============================== 03:18:59.882623 | 01675253-80b6-42b9-bc21-3c9da42073bc ==============================
+[0m03:18:59.882623 [info ] [MainThread]: Running with dbt=1.13.0-b1
+[0m03:18:59.882908 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'log_path': 'logs', 'no_print': 'None', 'write_json': 'True', 'hints_enabled': 'True', 'introspect': 'True', 'quiet': 'False', 'use_colors': 'True', 'use_experimental_parser': 'False', 'partial_parse': 'True', 'cache_selected_only': 'False', 'log_cache_events': 'False', 'invocation_command': 'dbt build --select fct_orders', 'debug': 'False', 'profiles_dir': '/Users/michaelcrapo/.dbt', 'send_anonymous_usage_stats': 'True', 'static_parser': 'True', 'warn_error': 'None', 'printer_width': '80', 'log_format': 'default', 'target_path': 'None', 'empty': 'False', 'maximum_seed_size_mib': '1', 'fail_fast': 'False', 'indirect_selection': 'eager', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])'}
+[0m03:18:59.883096 [debug] [MainThread]: Tracking: tracking
+[0m03:18:59.883321 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path /Users/michaelcrapo/Documents/GitHub/personal/msds-data-platform/dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m03:18:59.905271 [debug] [MainThread]: Resource report: {"command_name": "build", "command_success": false, "command_wall_clock_time": 0.0686605, "process_in_blocks": "0", "process_kernel_time": 0.138091, "process_mem_max_rss": "133480448", "process_out_blocks": "0", "process_user_time": 0.619977}
+[0m03:18:59.905562 [debug] [MainThread]: Command `dbt build` failed at 03:18:59.905516 after 0.07 seconds
+[0m03:18:59.905725 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10cfb8e90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10d0b0dd0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10d0c09e0>]}
+[0m03:18:59.905900 [debug] [MainThread]: Flushing usage events
+[0m03:19:01.949942 [debug] [MainThread]: An error was encountered while trying to flush usage events
